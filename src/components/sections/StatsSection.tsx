@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { useInView } from 'react-intersection-observer'
 import { motion } from 'framer-motion'
 import CountUp from 'react-countup'
@@ -8,9 +9,9 @@ import { TrendingUp, Award, MapPin, Star } from 'lucide-react'
 const stats = [
   {
     icon: TrendingUp,
-    value: 50,
-    suffix: ' Cr+',
-    prefix: '₹',
+    value: 10000,
+    suffix: '+',
+    prefix: '',
     label: 'Media Managed',
     description: 'Total media value planned and booked across all channels',
     color: '#6F4CF5',
@@ -25,7 +26,7 @@ const stats = [
   },
   {
     icon: MapPin,
-    value: 28,
+    value: 17,
     suffix: ' States',
     label: 'Pan-India Reach',
     description: 'Active campaigns running across all major Indian states',
@@ -45,6 +46,12 @@ function StatCard({
   icon: Icon, value, suffix, prefix = '', label, description, color, index
 }: typeof stats[0] & { index: number }) {
   const { ref, inView } = useInView({ threshold: 0.3, triggerOnce: true })
+  const [isMounted, setIsMounted] = useState(false)
+  const shouldAnimate = isMounted && inView
+
+  useEffect(() => {
+    setIsMounted(true)
+  }, [])
 
   return (
     <motion.div
@@ -52,58 +59,55 @@ function StatCard({
       initial={{ opacity: 0, y: 30 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6, delay: index * 0.12 }}
-      className="relative p-8 rounded-2xl bg-white dark:bg-white/5 border border-ink/8 dark:border-white/8 overflow-hidden group hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1"
+      className="relative overflow-hidden rounded-2xl border border-ink/8 bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover dark:border-white/8 dark:bg-white/5"
     >
-      {/* Background glow */}
       <div
-        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         style={{
           background: `radial-gradient(ellipse at 50% 0%, ${color}12 0%, transparent 70%)`,
         }}
         aria-hidden
       />
 
-      {/* Gauge SVG */}
       <div className="relative mb-6">
         <svg width="80" height="80" viewBox="0 0 80 80" aria-hidden>
           <circle cx="40" cy="40" r="32" fill="none" stroke={`${color}20`} strokeWidth="4" />
-          {inView && (
-            <motion.circle
-              cx="40" cy="40" r="32"
-              fill="none"
-              stroke={color}
-              strokeWidth="4"
-              strokeLinecap="round"
-              strokeDasharray={`${2 * Math.PI * 32}`}
-              strokeDashoffset={`${2 * Math.PI * 32 * (1 - Math.min(value / 100, 1))}`}
-              transform="rotate(-90 40 40)"
-              initial={{ strokeDashoffset: `${2 * Math.PI * 32}` }}
-              animate={{ strokeDashoffset: `${2 * Math.PI * 32 * (1 - Math.min(value / 100, 1))}` }}
-              transition={{ duration: 1.5, delay: index * 0.12 + 0.3, ease: 'easeOut' }}
-            />
-          )}
+          <motion.circle
+            cx="40"
+            cy="40"
+            r="32"
+            fill="none"
+            stroke={color}
+            strokeWidth="4"
+            strokeLinecap="round"
+            strokeDasharray={`${2 * Math.PI * 32}`}
+            strokeDashoffset={`${2 * Math.PI * 32 * (1 - Math.min(value / 100, 1))}`}
+            transform="rotate(-90 40 40)"
+            initial={{ strokeDashoffset: `${2 * Math.PI * 32}` }}
+            animate={shouldAnimate ? { strokeDashoffset: `${2 * Math.PI * 32 * (1 - Math.min(value / 100, 1))}` } : { strokeDashoffset: `${2 * Math.PI * 32}` }}
+            transition={{ duration: 1.5, delay: index * 0.12 + 0.3, ease: 'easeOut' }}
+          />
         </svg>
         <div
           className="absolute inset-0 flex items-center justify-center rounded-full"
           style={{ backgroundColor: `${color}12` }}
         >
-          <Icon className="w-7 h-7" style={{ color }} aria-hidden />
+          <Icon className="h-7 w-7" style={{ color }} aria-hidden />
         </div>
       </div>
 
-      {/* Value */}
       <div className="mb-1">
-        <span className="font-mono font-bold text-4xl text-ink dark:text-white" aria-label={`${prefix}${value}${suffix}`}>
+        <span className="font-mono text-4xl font-bold text-ink dark:text-white" aria-label={`${prefix}${value}${suffix}`}>
           {prefix}
-          {inView ? (
+          {shouldAnimate ? (
             <CountUp end={value} duration={2} delay={index * 0.12} separator="," />
           ) : '0'}
           {suffix}
         </span>
       </div>
 
-      <h3 className="font-bold text-ink dark:text-white mb-2">{label}</h3>
-      <p className="text-sm text-ink/50 dark:text-white/40 leading-relaxed">{description}</p>
+      <h3 className="mb-2 font-bold text-ink dark:text-white">{label}</h3>
+      <p className="text-sm leading-relaxed text-ink/50 dark:text-white/40">{description}</p>
     </motion.div>
   )
 }
@@ -112,12 +116,11 @@ export function StatsSection() {
   const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true })
 
   return (
-    <section className="section-padding bg-offwhite dark:bg-ink relative overflow-hidden" aria-labelledby="stats-heading">
-      {/* Background mesh */}
-      <div className="absolute inset-0 mesh-gradient opacity-40 dark:opacity-20 pointer-events-none" aria-hidden />
+    <section className="section-padding relative overflow-hidden bg-offwhite dark:bg-ink" aria-labelledby="stats-heading">
+      <div className="pointer-events-none absolute inset-0 mesh-gradient opacity-40 dark:opacity-20" aria-hidden />
 
       <div className="container-wide relative">
-        <div ref={ref} className="text-center max-w-2xl mx-auto mb-16">
+        <div ref={ref} className="mx-auto mb-16 max-w-2xl text-center">
           <motion.span
             className="section-chip mb-4"
             initial={{ opacity: 0, y: 20 }}
@@ -138,7 +141,7 @@ export function StatsSection() {
           </motion.h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((stat, i) => (
             <StatCard key={stat.label} {...stat} index={i} />
           ))}

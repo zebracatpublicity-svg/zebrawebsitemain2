@@ -47,10 +47,10 @@ function MetricCard({
 
 const cityData = [
   { city: 'Delhi NCR', impressions: 4200000, color: '#6F4CF5' },
-  { city: 'Mumbai', impressions: 3800000, color: '#22D3EE' },
-  { city: 'Bangalore', impressions: 2900000, color: '#10B981' },
-  { city: 'Hyderabad', impressions: 1800000, color: '#F59E0B' },
-  { city: 'Chennai', impressions: 1500000, color: '#EC4899' },
+  { city: 'Maharashtra', impressions: 3800000, color: '#22D3EE' },
+  { city: 'Rajasthan', impressions: 2900000, color: '#10B981' },
+  { city: 'Uttar Pradesh', impressions: 1800000, color: '#F59E0B' },
+  { city: 'Madhya Pradesh', impressions: 1500000, color: '#EC4899' },
 ]
 
 export function DashboardPreview() {
