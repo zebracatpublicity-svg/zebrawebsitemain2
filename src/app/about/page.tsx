@@ -36,9 +36,9 @@ export default function AboutPage() {
                   We set out to change that.
                 </p>
                 <p className="text-ink/60 dark:text-white/50 leading-relaxed">
-                  Today, we manage ₹50 Cr+ in annual media spend across newspapers, radio, TV,
+                  Today, we manage 10,000+ media placements across newspapers, radio, TV,
                   cinema, OOH, digital signage, influencers, lift branding and transit media —
-                  for 1,200+ brands across 28 Indian states.
+                  for 1,200+ brands across 17 Indian states.
                 </p>
               </div>
               <div className="rounded-3xl bg-gradient-violet p-8 text-white">
@@ -46,10 +46,10 @@ export default function AboutPage() {
                 <div className="text-white/70 mb-4">Founded in Gurugram</div>
                 <div className="grid grid-cols-2 gap-4 text-center">
                   {[
-                    { val: '₹50 Cr+', label: 'Media Managed' },
+                    { val: '10,000+', label: 'Media Managed' },
                     { val: '1,200+', label: 'Brands Served' },
-                    { val: '28', label: 'States Active' },
-                    { val: '4.5★', label: 'Client Rating' },
+                    { val: '17', label: 'States Active' },
+                    { val: '5,000+', label: 'Campaigns' },
                   ].map(({ val, label }) => (
                     <div key={label}>
                       <div className="font-mono font-bold text-2xl">{val}</div>
@@ -70,7 +70,7 @@ export default function AboutPage() {
                   },
                   {
                     title: 'Pan-India Reach',
-                    desc: 'From Jammu to Kanyakumari — our network covers all 28 states with active inventory across every medium.',
+                    desc: 'From Jammu to Kanyakumari — our network covers 17 states with active inventory across every medium.',
                   },
                   {
                     title: 'Human-Led',

@@ -110,7 +110,6 @@ const schemaOrg = {
         'https://www.instagram.com/zebracatindia',
         'https://www.linkedin.com/company/zebracat-ai-publicity',
       ],
-      aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.5', reviewCount: '450', bestRating: '5' },
     },
     {
       '@type': 'WebSite',

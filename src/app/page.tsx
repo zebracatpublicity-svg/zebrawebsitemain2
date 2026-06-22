@@ -5,7 +5,6 @@ import { ServicesGrid } from '@/components/sections/ServicesGrid'
 import { StatsSection } from '@/components/sections/StatsSection'
 import { WhyChooseUs } from '@/components/sections/WhyChooseUs'
 import { DashboardPreview } from '@/components/sections/DashboardPreview'
-import { Testimonials } from '@/components/sections/Testimonials'
 import { FAQSection } from '@/components/sections/FAQSection'
 import { ContactSection } from '@/components/sections/ContactSection'
 
@@ -23,7 +22,6 @@ export default function HomePage() {
       <StatsSection />
       <WhyChooseUs />
       <DashboardPreview />
-      <Testimonials />
       <FAQSection />
       <ContactSection />
     </>

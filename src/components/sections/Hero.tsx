@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, Star } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { COMPANY, SERVICES } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 
@@ -20,12 +20,10 @@ const heroColors = [
 ]
 
 const stats = [
-  { value: `₹${COMPANY.stats.mediaManagedCr} Cr+`, label: 'media handled' },
-  { value: COMPANY.stats.brands, label: 'brands served' },
-  { value: `${COMPANY.stats.states} states`, label: 'pan-India reach' },
-  { value: `${COMPANY.rating}★`, label: `${COMPANY.reviewCount} reviews` },
+  { value: '10,000+', label: 'media managed' },
+  { value: COMPANY.stats.brands, label: 'Brands Served' },
+  { value: `${COMPANY.stats.states} states`, label: 'pan india reach' },
 ]
-
 export function Hero() {
   const [activeIndex, setActiveIndex] = useState(0)
   const [displayWord, setDisplayWord] = useState(heroWords[0])
@@ -230,35 +228,10 @@ export function Hero() {
                 </div>
               </div>
             ))}
-            <div className="flex items-center gap-3 flex-shrink-0 ml-auto">
-              <div className="w-px h-6 bg-white/10" aria-hidden />
-              <div className="flex items-center gap-1.5">
-                <Star className="w-3.5 h-3.5 text-yellow-400 fill-yellow-400" aria-hidden />
-                <span className="font-mono text-sm font-bold text-white">{COMPANY.rating}</span>
-                <span className="text-white/40 text-xs">/ {COMPANY.reviewCount} reviews</span>
-              </div>
-            </div>
           </div>
         </div>
       </motion.div>
 
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2"
-        aria-hidden
-      >
-        <span className="text-white/30 text-xs font-sans tracking-widest uppercase">Scroll</span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 1.5 }}
-          className="w-5 h-8 rounded-full border border-white/20 flex items-start justify-center pt-1.5"
-        >
-          <div className="w-1 h-2 rounded-full bg-violet-500" />
-        </motion.div>
-      </motion.div>
     </section>
   )
 }

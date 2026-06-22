@@ -1,0 +1,10 @@
+.env
+.env.*
+.vercel
+.next
+node_modules
+dev-server.log
+*.tsbuildinfo
+playwright-report
+test-results
+storybook-static

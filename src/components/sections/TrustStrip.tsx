@@ -4,13 +4,16 @@ import { useReducedMotion } from 'framer-motion'
 import { cn } from '@/lib/utils'
 
 const clients = [
-  'Hindustan Times', 'Times of India', 'Aaj Tak', 'Star Sports', 'Sony LIV',
-  'Hotstar', 'JioCinema', 'Big FM', 'Red FM', 'PVR Cinemas',
-  'INOX', 'Carnival', 'Makemytrip', 'Swiggy', 'Zomato',
-  'Reliance Trends', 'Patanjali', 'Dabur', 'Havells', 'Bajaj Finance',
-  'HDFC Bank', 'Hero MotoCorp', 'Maruti Suzuki', 'LIC India', 'Byju\'s',
+  'Hindustan Times', 'Times of India', 'Sony LIV',
+  'Hotstar', 'JioCinema', 'Red FM', 'PVR Cinemas',
+  'INOX', 'Makemytrip', 'Swiggy', 'Zomato',
+  'Havells', 'Maruti Suzuki', 'LIC India',
   'dhaarayin', 'frion kandy', '7 Hills Opticals', 'Shiva interiors', 'orion',
   'Inspired classes', 'Dev wealth', 'Yeshbiz', 'Paris Glamour', 'Nagpaal Handloom',
+  'Red Rose Beauty Parlour', 'Mastermind Admission Hub', 'TNS Torus Pump',
+  'Little Leaders School', 'Indian Roofing Corporation', 'Ekdhrishti CA',
+  'Taj Gas Agency', 'Dixitji Bemawala', 'Perfect Bank Coaching',
+  'Ksmpada Bags', 'Oye Vada Pav',
 ]
 
 function LogoCard({ name }: { name: string }) {
