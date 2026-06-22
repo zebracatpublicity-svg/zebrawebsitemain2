@@ -3,7 +3,7 @@ import { ContactSection } from '@/components/sections/ContactSection'
 
 export const metadata: Metadata = {
   title: 'Contact Us — Talk to a Media Strategist',
-  description: 'Get in touch with Zebracat AI Publicity. Call, WhatsApp or fill our form. Our strategists reply within 2 hours with a custom media plan.',
+  description: 'Get in touch with Zebracat AI Publicity. Fill our form and our strategists reply within 2 hours with a custom media plan.',
 }
 
 export default function ContactPage() {

@@ -96,9 +96,6 @@ const schemaOrg = {
       alternateName: 'Zebracat',
       url: 'https://zebracatindia.com',
       logo: { '@type': 'ImageObject', url: 'https://zebracatindia.com/images/logo.svg' },
-      contactPoint: [
-        { '@type': 'ContactPoint', telephone: '+91-8882861568', contactType: 'customer service', availableLanguage: ['English', 'Hindi'] },
-      ],
       address: {
         '@type': 'PostalAddress',
         streetAddress: 'Sector-72, Fazilpur',

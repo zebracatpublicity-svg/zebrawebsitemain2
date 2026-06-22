@@ -6,7 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
-import { MapPin, Phone, Mail, MessageCircle, CheckCircle2, Loader2, ArrowUpRight } from 'lucide-react'
+import { MapPin, Mail, CheckCircle2, Loader2, ArrowUpRight } from 'lucide-react'
 import { COMPANY, SERVICES } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 
@@ -182,7 +182,7 @@ export function ContactSection() {
                         'focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent',
                         errors.phone ? 'border-red-400' : 'border-ink/15 dark:border-white/15',
                       )}
-                      placeholder="+91 98765 43210"
+                      placeholder="Your contact number"
                       aria-invalid={!!errors.phone}
                       aria-describedby={errors.phone ? 'phone-error' : undefined}
                     />
@@ -323,17 +323,6 @@ export function ContactSection() {
             <div className="rounded-2xl bg-white dark:bg-white/5 border border-ink/8 dark:border-white/8 p-6">
               <h3 className="font-bold text-sm text-ink dark:text-white mb-4 uppercase tracking-wider">Direct Contact</h3>
               <div className="space-y-4">
-                <a href={`tel:${COMPANY.phoneRaw}`} className="flex items-center gap-3 group">
-                  <div className="w-9 h-9 rounded-xl bg-call/10 flex items-center justify-center flex-shrink-0">
-                    <Phone className="w-4 h-4 text-call" aria-hidden />
-                  </div>
-                  <div>
-                    <div className="text-xs text-ink/40 dark:text-white/30">Customer Care</div>
-                    <div className="text-sm font-semibold text-ink dark:text-white group-hover:text-violet-500 transition-colors">
-                      {COMPANY.phone}
-                    </div>
-                  </div>
-                </a>
                 <a href={`mailto:${COMPANY.email}`} className="flex items-center gap-3 group">
                   <div className="w-9 h-9 rounded-xl bg-violet-500/10 flex items-center justify-center flex-shrink-0">
                     <Mail className="w-4 h-4 text-violet-500" aria-hidden />
@@ -342,22 +331,6 @@ export function ContactSection() {
                     <div className="text-xs text-ink/40 dark:text-white/30">Email</div>
                     <div className="text-sm font-semibold text-ink dark:text-white group-hover:text-violet-500 transition-colors">
                       {COMPANY.email}
-                    </div>
-                  </div>
-                </a>
-                <a
-                  href={`https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(COMPANY.whatsappMessage)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 group"
-                >
-                  <div className="w-9 h-9 rounded-xl bg-whatsapp/10 flex items-center justify-center flex-shrink-0">
-                    <MessageCircle className="w-4 h-4 text-whatsapp" aria-hidden />
-                  </div>
-                  <div>
-                    <div className="text-xs text-ink/40 dark:text-white/30">WhatsApp</div>
-                    <div className="text-sm font-semibold text-ink dark:text-white group-hover:text-violet-500 transition-colors">
-                      Chat Now
                     </div>
                   </div>
                 </a>

@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation'
 import { useTheme } from 'next-themes'
 import { motion, AnimatePresence, useScroll } from 'framer-motion'
 import {
-  Menu, X, ChevronDown, Sun, Moon, ArrowUpRight, LogIn,
+  Menu, X, ChevronDown, Sun, Moon, ArrowUpRight,
   Newspaper, Radio, Tv, Film, Monitor, Users, Building2, Bus,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -39,6 +39,7 @@ function LogoMark({ size = 36 }: { size?: number }) {
 }
 
 export function Header() {
+  const [mounted, setMounted] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -46,6 +47,10 @@ export function Header() {
   const pathname = usePathname()
   const headerRef = useRef<HTMLElement>(null)
   const { scrollY } = useScroll()
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   useEffect(() => {
     const unsubscribe = scrollY.on('change', (v) => setScrolled(v > 30))
@@ -105,7 +110,7 @@ export function Header() {
               className="flex items-center gap-3 flex-shrink-0 focus-visible:ring-2 focus-visible:ring-violet-500 rounded-lg"
               aria-label="Zebracat AI Publicity — Home"
             >
-              <LogoMark size={38} />
+              <LogoMark size={44} />
               <span className="font-bold text-lg leading-tight">
                 <span className={cn(
                   'bg-clip-text text-transparent bg-gradient-to-r from-violet-500 to-[#3B2EE0]',
@@ -169,22 +174,12 @@ export function Header() {
                   themeIconClass,
                 )}
               >
-                {theme === 'dark'
-                  ? <Sun className="w-4 h-4" aria-hidden />
-                  : <Moon className="w-4 h-4" aria-hidden />}
+                {mounted
+                  ? theme === 'dark'
+                    ? <Sun className="w-4 h-4" aria-hidden />
+                    : <Moon className="w-4 h-4" aria-hidden />
+                  : <span className="w-4 h-4" aria-hidden />}
               </button>
-              <Link
-                href="/dashboard"
-                className={cn(
-                  'flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-semibold transition-all',
-                  scrolled
-                    ? 'bg-violet-500 text-white hover:bg-violet-600 shadow-sm'
-                    : 'bg-white/15 border border-white/30 text-white hover:bg-white/25 backdrop-blur-sm',
-                )}
-              >
-                <LogIn className="w-3.5 h-3.5" aria-hidden />
-                Login
-              </Link>
               <Link
                 href="/book"
                 className="flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-violet-500 text-white text-sm font-semibold hover:bg-violet-600 transition-colors shadow-violet"
@@ -288,7 +283,7 @@ export function Header() {
           >
             <div className="flex items-center justify-between p-4 border-b border-ink/10 dark:border-white/10">
               <Link href="/" onClick={() => setMobileOpen(false)} className="flex items-center gap-2.5">
-                <LogoMark size={32} />
+                <LogoMark size={36} />
                 <span className="font-bold text-violet-500">Zebracat</span>
               </Link>
               <button
@@ -335,14 +330,6 @@ export function Header() {
 
             <div className="p-4 border-t border-ink/10 dark:border-white/10 space-y-3">
               <Link
-                href="/dashboard"
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-center gap-2 w-full py-3 rounded-full border border-violet-500/30 text-violet-500 font-medium hover:bg-violet-500/10 transition-colors"
-              >
-                <LogIn className="w-4 h-4" aria-hidden />
-                Login
-              </Link>
-              <Link
                 href="/book"
                 onClick={() => setMobileOpen(false)}
                 className="flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-violet-500 text-white font-semibold hover:bg-violet-600 transition-colors"
@@ -355,10 +342,12 @@ export function Header() {
                   className="flex items-center gap-2 text-sm text-ink/60 dark:text-white/60"
                   aria-label="Toggle dark mode"
                 >
-                  {theme === 'dark'
-                    ? <Sun className="w-4 h-4" aria-hidden />
-                    : <Moon className="w-4 h-4" aria-hidden />}
-                  {theme === 'dark' ? 'Light mode' : 'Dark mode'}
+                  {mounted
+                    ? theme === 'dark'
+                      ? <Sun className="w-4 h-4" aria-hidden />
+                      : <Moon className="w-4 h-4" aria-hidden />
+                    : <span className="w-4 h-4" aria-hidden />}
+                  {mounted && theme === 'dark' ? 'Light mode' : 'Dark mode'}
                 </button>
               </div>
             </div>

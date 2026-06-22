@@ -5,10 +5,6 @@ export const COMPANY = {
   address: 'Sector-72, Fazilpur, Gurugram – 122001',
   addressFull: 'Zebracat AI Publicity, Sector-72, Fazilpur, Gurugram – 122001',
   email: 'info@zebracatindia.com',
-  phone: '+91 8882861568',
-  phoneRaw: '+918882861568',
-  whatsapp: '+918882861568',
-  whatsappMessage: 'Hi, I\'m interested in advertising with Zebracat. Can you help me plan a campaign?',
   website: 'https://zebracatindia.com',
   mapsUrl: 'https://maps.google.com/?q=Sector-72,Fazilpur,Gurugram,Haryana,122001',
   socials: {

@@ -9,6 +9,8 @@ const clients = [
   'INOX', 'Carnival', 'Makemytrip', 'Swiggy', 'Zomato',
   'Reliance Trends', 'Patanjali', 'Dabur', 'Havells', 'Bajaj Finance',
   'HDFC Bank', 'Hero MotoCorp', 'Maruti Suzuki', 'LIC India', 'Byju\'s',
+  'dhaarayin', 'frion kandy', '7 Hills Opticals', 'Shiva interiors', 'orion',
+  'Inspired classes', 'Dev wealth', 'Yeshbiz', 'Paris Glamour', 'Nagpaal Handloom',
 ]
 
 function LogoCard({ name }: { name: string }) {

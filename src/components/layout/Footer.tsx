@@ -2,7 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import {
   Facebook, Twitter, Instagram, Linkedin,
-  Mail, Phone, MapPin,
+  Mail, MapPin,
 } from 'lucide-react'
 import { COMPANY, SERVICES } from '@/lib/constants'
 import { NewsletterForm } from '@/components/ui/NewsletterForm'
@@ -136,15 +136,6 @@ export function Footer() {
           <div>
             <h3 className="text-xs font-semibold text-white/40 uppercase tracking-widest mb-4">Contact</h3>
             <ul className="space-y-4">
-              <li>
-                <a
-                  href={`tel:${COMPANY.phoneRaw}`}
-                  className="flex items-start gap-2.5 text-sm text-white/50 hover:text-violet-400 transition-colors"
-                >
-                  <Phone className="w-4 h-4 mt-0.5 flex-shrink-0" aria-hidden />
-                  {COMPANY.phone}
-                </a>
-              </li>
               <li>
                 <a
                   href={`mailto:${COMPANY.email}`}

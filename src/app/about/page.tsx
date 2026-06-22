@@ -103,8 +103,7 @@ export default function AboutPage() {
               <address className="not-italic text-ink/60 dark:text-white/50">
                 <strong className="text-ink dark:text-white">{COMPANY.name}</strong><br />
                 {COMPANY.addressFull}<br />
-                <a href={`mailto:${COMPANY.email}`} className="text-violet-500 hover:underline">{COMPANY.email}</a><br />
-                <a href={`tel:${COMPANY.phoneRaw}`} className="text-violet-500 hover:underline">{COMPANY.phone}</a>
+                <a href={`mailto:${COMPANY.email}`} className="text-violet-500 hover:underline">{COMPANY.email}</a>
               </address>
             </div>
           </div>

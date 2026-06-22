@@ -3,8 +3,8 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
-import { ChevronDown, MessageCircle } from 'lucide-react'
-import { FAQS, COMPANY } from '@/lib/constants'
+import { ArrowUpRight, ChevronDown, MessageCircle } from 'lucide-react'
+import { FAQS } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 
 const categories = ['All', 'Booking', 'Payments', 'Creative', 'Reporting']
@@ -61,7 +61,7 @@ export function FAQSection() {
               transition={{ duration: 0.5, delay: 0.2 }}
             >
               Everything you need to know about booking campaigns with Zebracat. Can&apos;t find
-              your answer? Chat with our team instantly.
+              your answer? Send our team a quick enquiry.
             </motion.p>
 
             {/* Mini assistant */}
@@ -81,12 +81,10 @@ export function FAQSection() {
                 </div>
               </div>
               <a
-                href={`https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent("Hi, I have a question about advertising with Zebracat.")}`}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/contact"
                 className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-violet-500 text-white text-sm font-semibold hover:bg-violet-600 transition-colors"
               >
-                Chat on WhatsApp
+                Contact Team <ArrowUpRight className="w-3.5 h-3.5" aria-hidden />
               </a>
             </motion.div>
 
