@@ -115,7 +115,7 @@ export function FAQSection() {
 
           {/* Right: accordion */}
           <div className="space-y-3" role="list" aria-label="Frequently asked questions">
-            <AnimatePresence mode="wait">
+            <AnimatePresence>
               {filtered.map((faq, i) => (
                 <motion.div
                   key={`${activeCategory}-${i}`}
