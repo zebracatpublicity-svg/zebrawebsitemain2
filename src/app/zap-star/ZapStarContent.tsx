@@ -5,7 +5,7 @@ import { useEffect } from 'react'
 const apkLinks = [
   {
     label: 'zebracat latest version apk',
-    href: 'https://drive.google.com/file/d/19NotKhky9evAYRumiIVoltuK5oXojZ87/view?usp=drive_link',
+    href: 'https://drive.google.com/file/d/1EVVUz-1twEAmWTw-k3CBOFFcO3VcqfsI/view?usp=drive_link',
   },
   {
     label: 'wilyer apk',
